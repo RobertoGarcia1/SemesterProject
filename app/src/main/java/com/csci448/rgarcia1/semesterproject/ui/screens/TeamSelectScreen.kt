@@ -16,24 +16,19 @@ import androidx.navigation.NavController
 import com.csci448.rgarcia1.semesterproject.R
 import com.csci448.rgarcia1.semesterproject.ui.components.NavButton
 import com.csci448.rgarcia1.semesterproject.ui.components.PalBanner
-import com.csci448.rgarcia1.semesterproject.ui.data.*
 
 @Composable
 fun TeamSelectScreen(navController: NavController) {
-    val teams = TeamManager.teams
+
     var showDialog by remember { mutableStateOf(false) }
     var teamName by remember { mutableStateOf("") }
 
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
+    Column {
+
         PalBanner()
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp)
-        ) {
-            Spacer(modifier = Modifier.height(24.dp))
+
+        Column(modifier = Modifier.padding(24.dp)) {
+
             NavButton(
                 "Create New Team",
                 modifier = Modifier
@@ -42,75 +37,90 @@ fun TeamSelectScreen(navController: NavController) {
                 onClick = { showDialog = true },
                 enabled = true
             )
+
             Spacer(modifier = Modifier.height(24.dp))
-            teams.forEach { team ->
-                Row(
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(60.dp)
+            ) {
+
+                Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(60.dp)
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .background(Color.LightGray)
+                        .clickable {
+                            navController.navigate("pokemon_select")
+                        },
+                    contentAlignment = Alignment.CenterStart
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .background(Color.LightGray)
-                            .clickable {
-                                TeamManager.currentTeam = team
-                                navController.navigate("pokemon_select")
-                            },
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        Text(
-                            text = team.name,
-                            fontSize = 18.sp,
-                            modifier = Modifier.padding(start = 16.dp)
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .width(60.dp)
-                            .fillMaxHeight()
-                            .background(Color.DarkGray)
-                            .clickable {
-                                TeamManager.deleteTeam(team)
-                            },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.trashcan),
-                            contentDescription = "Trashcan",
-                            modifier = Modifier.size(28.dp)
-                        )
-                    }
+
+                    Text(
+                        text = "Example Team 1",
+                        fontSize = 18.sp,
+                        modifier = Modifier.padding(start = 16.dp)
+                    )
+
                 }
-                Spacer(modifier = Modifier.height(12.dp))
+
+                Box(
+                    modifier = Modifier
+                        .width(60.dp)
+                        .fillMaxHeight()
+                        .background(Color.DarkGray),
+                    contentAlignment = Alignment.Center
+                ) {
+
+                    Image(
+                        painter = painterResource(id = R.drawable.trashcan),
+                        contentDescription = "Trash",
+                        modifier = Modifier.size(28.dp)
+                    )
+
+                }
+
             }
+
         }
+
     }
 
     if (showDialog) {
+
         AlertDialog(
             onDismissRequest = { showDialog = false },
+
             title = { Text("Name your team") },
+
             text = {
+
                 OutlinedTextField(
                     value = teamName,
                     onValueChange = { teamName = it },
                     label = { Text("Team Name") }
                 )
+
             },
+
             confirmButton = {
+
                 NavButton(
                     "OK",
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        TeamManager.createTeam(teamName)
-                        teamName = ""
                         showDialog = false
+                        teamName = ""
+                        navController.navigate("pokemon_select")
                     },
                     enabled = teamName.isNotBlank()
                 )
+
             }
+
         )
+
     }
+
 }

@@ -3,11 +3,12 @@ package com.csci448.rgarcia1.semesterproject.ui.data
 import androidx.compose.runtime.mutableStateListOf
 
 object TeamManager {
+
     val teams = mutableStateListOf<Team>()
     var currentTeam: Team? = null
     fun createTeam(name: String) {
-        val team = Team(name)
-        teams.add(team)
+        val newTeam = Team(name)
+        teams.add(newTeam)
     }
     fun deleteTeam(team: Team) {
         teams.remove(team)
@@ -15,7 +16,5 @@ object TeamManager {
             currentTeam = null
         }
     }
-    fun loadTeam(team: Team) {
-        currentTeam = team
-    }
+
 }

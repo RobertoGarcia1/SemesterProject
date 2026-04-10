@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "54970998511",
+    "project_id": "pal-backend-5441f",
+    "storage_bucket": "pal-backend-5441f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:54970998511:android:a4f0d9f2492aaa6caec51a",
+        "android_client_info": {
+          "package_name": "com.csci448.rgarcia1.semesterproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB9qbLNpl_s5-9-cN-AeDJZxDjc2ZQBmeg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
